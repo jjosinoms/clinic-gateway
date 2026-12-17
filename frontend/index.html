@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clinic Gateway — demonstração</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Clinic Gateway</h1>
+      <p>Gateway multi-tenant de clínicas — interface mínima de demonstração.</p>
+      <p><a href="/docs">Documentação da API (Swagger)</a></p>
+    </header>
+
+    <section id="login-box">
+      <h2>Entrar</h2>
+      <form id="login-form">
+        <label>Clínica (slug)
+          <input name="tenantSlug" value="clinica-vida" required />
+        </label>
+        <label>E-mail
+          <input name="email" type="email" value="admin@clinica-vida.local" required />
+        </label>
+        <label>Senha
+          <input name="password" type="password" value="Demo@12345" required />
+        </label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="hint">
+        Credenciais fictícias do seed local. Troque <code>SEED_PASSWORD</code> e nunca
+        use estes dados fora da demonstração.
+      </p>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="app-box" hidden>
+      <div class="row">
+        <h2 id="who"></h2>
+        <button id="logout" type="button">Sair</button>
+      </div>
+
+      <h3>Pacientes</h3>
+      <form id="patient-form" class="row">
+        <input name="name" placeholder="Nome do paciente" required minlength="2" />
+        <input name="phone" placeholder="Telefone" />
+        <button type="submit">Adicionar</button>
+      </form>
+      <ul id="patients"></ul>
+
+      <h3>Profissionais</h3>
+      <ul id="professionals"></ul>
+
+      <h3>Agendamentos</h3>
+      <ul id="appointments"></ul>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
